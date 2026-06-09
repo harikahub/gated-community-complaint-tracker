@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background-color:#f4f4f4;
+}
+
+.container{
+    width:1000px;
+    margin:50px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+h2{
+    text-align:center;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#333;
+    color:white;
+}
+
+button{
+    padding:6px 12px;
+    background:green;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+select{
+    padding:6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Admin Dashboard - Manage Complaints</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Category</th>
+        <th>Description</th>
+        <th>Urgency</th>
+        <th>Status</th>
+        <th>Update Status</th>
+    </tr>
+
+    <tr th:each="complaint : ${complaints}">
+        <td th:text="${complaint.complaintId}"></td>
+        <td th:text="${complaint.category}"></td>
+        <td th:text="${complaint.description}"></td>
+        <td th:text="${complaint.urgency}"></td>
+        <td th:text="${complaint.status}"></td>
+
+        <td>
+    <form action="/updateStatus" method="post">
+
+        <input type="hidden"
+               name="complaintId"
+               th:value="${complaint.complaintId}">
+
+        <select name="status" required>
+
+            <option value="" selected disabled>
+                Select
+            </option>
+
+            <option value="Pending">
+                Pending
+            </option>
+
+            <option value="In Progress">
+                In Progress
+            </option>
+
+            <option value="Resolved">
+                Resolved
+            </option>
+
+        </select>
+
+        <button type="submit">
+            Update
+        </button>
+
+    </form>
+</td>
+    </tr>
+</table>
+
+</div>
+
+</body>
+</html>

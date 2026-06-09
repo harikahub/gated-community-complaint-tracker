@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Resident Dashboard</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+}
+
+.container{
+    width:600px;
+    margin:100px auto;
+    background:white;
+    padding:30px;
+    text-align:center;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+h2{
+    color:#333;
+}
+
+button{
+    width:200px;
+    padding:12px;
+    margin:10px;
+    border:none;
+    border-radius:5px;
+    color:white;
+    cursor:pointer;
+}
+
+.complaint{
+    background:green;
+}
+
+.view{
+    background:blue;
+}
+
+.my{
+    background:orange;
+}
+
+.admin{
+    background:purple;
+}
+
+.logout{
+    background:red;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Welcome, <span th:text="${name}"></span></h2>
+
+<br>
+
+<a href="/complaint">
+    <button class="complaint">Submit Complaint</button>
+</a>
+
+<br>
+
+<a href="/viewComplaints">
+    <button class="view">View All Complaints</button>
+</a>
+
+<br>
+
+<a href="/myComplaints">
+    <button class="my">My Complaints</button>
+</a>
+
+<br>
+
+<a href="/adminLogin">
+    <button class="admin">Admin Login</button>
+</a>
+
+<br>
+
+<a href="/login">
+    <button class="logout">Logout</button>
+</a>
+
+</div>
+
+</body>
+</html>

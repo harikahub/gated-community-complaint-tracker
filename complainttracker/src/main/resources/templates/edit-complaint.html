@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Edit Complaint</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+}
+
+.container{
+    width:500px;
+    margin:60px auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+h2{
+    text-align:center;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:blue;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Edit Complaint</h2>
+
+<form th:action="@{/updateComplaint}" th:object="${complaint}" method="post">
+
+<input type="hidden" th:field="*{complaintId}">
+
+<label>Category</label>
+<select th:field="*{category}">
+    <option value="Water Supply">Water Supply</option>
+    <option value="Electricity">Electricity</option>
+    <option value="Lift Issue">Lift Issue</option>
+    <option value="Parking Issue">Parking Issue</option>
+    <option value="Security Issue">Security Issue</option>
+    <option value="Cleaning">Cleaning</option>
+    <option value="Maintenance">Maintenance</option>
+    <option value="Other">Other</option>
+</select>
+
+<label>Description</label>
+<textarea th:field="*{description}" rows="5"></textarea>
+
+<label>Urgency</label>
+<select th:field="*{urgency}">
+    <option value="Low">Low</option>
+    <option value="Medium">Medium</option>
+    <option value="High">High</option>
+</select>
+
+<button type="submit">Update Complaint</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

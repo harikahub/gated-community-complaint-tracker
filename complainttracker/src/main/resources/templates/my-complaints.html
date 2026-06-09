@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>My Complaints</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+}
+
+.container{
+    width:1100px;
+    margin:50px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+h2{
+    text-align:center;
+}
+
+.top-buttons{
+    text-align:right;
+    margin-bottom:15px;
+}
+
+.top-buttons button{
+    padding:10px 20px;
+    margin-left:10px;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.new-btn{
+    background:green;
+}
+
+.logout-btn{
+    background:red;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#333;
+    color:white;
+}
+
+.action-btn{
+    padding:6px 12px;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.edit{
+    background:blue;
+}
+
+.cancel{
+    background:red;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>My Complaints</h2>
+
+<div class="top-buttons">
+    <a href="/complaint">
+        <button class="new-btn">New Complaint</button>
+    </a>
+
+    <a href="/login">
+        <button class="logout-btn">Logout</button>
+    </a>
+</div>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Category</th>
+    <th>Description</th>
+    <th>Status</th>
+    <th>Urgency</th>
+    <th>Action</th>
+</tr>
+
+<tr th:each="complaint : ${complaints}">
+    <td th:text="${complaint.complaintId}"></td>
+    <td th:text="${complaint.category}"></td>
+    <td th:text="${complaint.description}"></td>
+    <td th:text="${complaint.status}"></td>
+    <td th:text="${complaint.urgency}"></td>
+    <td>
+
+    <div th:if="${complaint.status != 'Resolved'}">
+
+        <a th:href="@{/editComplaint(complaintId=${complaint.complaintId})}">
+            <button class="action-btn edit">Edit</button>
+        </a>
+
+        <a th:href="@{/deleteComplaint(complaintId=${complaint.complaintId})}">
+            <button class="action-btn cancel">Cancel</button>
+        </a>
+
+    </div>
+
+    <span th:if="${complaint.status == 'Resolved'}">
+        Completed
+    </span>
+
+</td>
+</tr>
+
+</table>
+
+</div>
+
+</body>
+</html>
